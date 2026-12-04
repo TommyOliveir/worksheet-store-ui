@@ -1,20 +1,17 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCartStore } from "@/store/useCartStore";
-import { ApiError, post } from "@/shared/api/client";
-import { ENDPOINTS } from "@/shared/api/endpoints";
+import { ApiError } from "@/shared/api/client";
 import { useAuth } from "@/features/auth/context/AuthContext";
-import { useState } from "react";
-import type {
-  CheckoutPayload,
-  CheckoutResponse,
-} from "@/features/checkout/types/order.types";
+import { createCheckoutSession } from "@/features/checkout/api/checkout";
+import { orderKeys } from "@/features/orders/queries/orderQueries";
 
 const UNKNOWN_ERROR = "Failed to start checkout. Please try again.";
 
-export default function CheckoutButton() {
+export const CheckoutButton = () => {
   const { cart, getTotal } = useCartStore();
   const { isAuthenticated } = useAuth();
   const router = useRouter();
@@ -33,10 +30,7 @@ export default function CheckoutButton() {
       setErrorMessage(null);
       const worksheetIds = cart.map((item) => item.id);
 
-      const { url } = await post<CheckoutResponse, CheckoutPayload>(
-        ENDPOINTS.orders.checkout,
-        { worksheetIds },
-      );
+      const { url } = await createCheckoutSession({ worksheetIds });
       window.location.href = url;
     } catch (error) {
       setErrorMessage(
@@ -47,7 +41,7 @@ export default function CheckoutButton() {
       // likely bought elsewhere since the purchases were last loaded.
       // Refetching them lets the cart drop those items by itself.
       if (error instanceof ApiError && error.status === 409) {
-        queryClient.invalidateQueries({ queryKey: ["orders", "mine"] });
+        queryClient.invalidateQueries({ queryKey: orderKeys.mine() });
       }
     } finally {
       setLoading(false);
@@ -68,4 +62,4 @@ export default function CheckoutButton() {
       )}
     </div>
   );
-}
+};

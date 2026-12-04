@@ -1,4 +1,4 @@
-import QueryProvider from "@/shared/providers/QueryProvider";
+import { QueryProvider } from "@/shared/providers/QueryProvider";
 import { AuthProvider } from "@/features/auth/context/AuthContext";
 import { SessionSync } from "@/features/auth/components/SessionSync";
 import "./global.css";
@@ -12,11 +12,7 @@ export const metadata = {
   description: "High-quality printable educational worksheets.",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+const RootLayout = ({ children }: { children: React.ReactNode }) => {
   return (
     <html lang="en" className={cn("font-sans", geist.variable)}>
       <body className="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col">
@@ -29,4 +25,6 @@ export default function RootLayout({
       </body>
     </html>
   );
-}
+};
+
+export default RootLayout;

@@ -1,15 +1,15 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useAuth } from "../context/AuthContext";
-import { registerMutationOptions } from "../queries/authQueries";
+import { useAuth } from "@/features/auth/context/AuthContext";
+import { register } from "@/features/auth/api/auth";
 
 export function useRegister() {
   const { setSession } = useAuth();
   const queryClient = useQueryClient();
 
   const mutation = useMutation({
-    ...registerMutationOptions(),
+    mutationFn: register,
     onSuccess: (session) => {
       queryClient.clear();
       setSession(session);

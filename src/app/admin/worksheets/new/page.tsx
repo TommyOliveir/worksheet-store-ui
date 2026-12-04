@@ -1,39 +1,37 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { apiClient } from '@/shared/lib/api-client';
+import { useState } from "react";
+import { createWorksheet } from "@/features/worksheets/api/worksheets";
 
-export default function NewWorksheetPage() {
-  const [title, setTitle] = useState('');
-  const [description, setDescription] = useState('');
-  const [price, setPrice] = useState('');
-  const [gradeLevel, setGradeLevel] = useState('Grade 1');
-  const [subject, setSubject] = useState('Math');
+const NewWorksheetPage = () => {
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [price, setPrice] = useState("");
+  const [gradeLevel, setGradeLevel] = useState("Grade 1");
+  const [subject, setSubject] = useState("Math");
   const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!file) return alert('Please select a PDF file');
+    if (!file) return alert("Please select a PDF file");
 
     try {
       setLoading(true);
       const formData = new FormData();
-      formData.append('title', title);
-      formData.append('description', description);
-      formData.append('price', price);
-      formData.append('gradeLevel', gradeLevel);
-      formData.append('subject', subject);
-      formData.append('file', file);
+      formData.append("title", title);
+      formData.append("description", description);
+      formData.append("price", price);
+      formData.append("gradeLevel", gradeLevel);
+      formData.append("subject", subject);
+      formData.append("file", file);
 
-      await apiClient.post('/worksheets', formData, {
-        headers: { 'Content-Type': 'multipart/form-data' },
-      });
+      await createWorksheet(formData);
 
-      alert('Worksheet uploaded successfully!');
+      alert("Worksheet uploaded successfully!");
     } catch (err) {
       console.error(err);
-      alert('Upload failed.');
+      alert("Upload failed.");
     } finally {
       setLoading(false);
     }
@@ -76,7 +74,9 @@ export default function NewWorksheetPage() {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium mb-1">Grade Level</label>
+            <label className="block text-sm font-medium mb-1">
+              Grade Level
+            </label>
             <input
               type="text"
               required
@@ -97,7 +97,9 @@ export default function NewWorksheetPage() {
           </div>
         </div>
         <div>
-          <label className="block text-sm font-medium mb-1">Original PDF File</label>
+          <label className="block text-sm font-medium mb-1">
+            Original PDF File
+          </label>
           <input
             type="file"
             accept="application/pdf"
@@ -111,9 +113,11 @@ export default function NewWorksheetPage() {
           disabled={loading}
           className="bg-indigo-600 text-white font-semibold py-2 rounded hover:bg-indigo-700 disabled:opacity-50 mt-4"
         >
-          {loading ? 'Uploading...' : 'Create Worksheet'}
+          {loading ? "Uploading..." : "Create Worksheet"}
         </button>
       </form>
     </div>
   );
-}
+};
+
+export default NewWorksheetPage;

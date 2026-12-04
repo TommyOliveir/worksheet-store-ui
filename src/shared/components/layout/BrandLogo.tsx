@@ -2,12 +2,12 @@ import Link from "next/link";
 import { BookOpenCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-interface BrandLogoProps {
+interface IBrandLogoProps {
   className?: string;
   onNavigate?: () => void;
 }
 
-export const BrandLogo = ({ className, onNavigate }: BrandLogoProps) => (
+export const BrandLogo = ({ className, onNavigate }: IBrandLogoProps) => (
   <Link
     href="/"
     onClick={onNavigate}

@@ -1,12 +1,12 @@
 import Image from "next/image";
 import { WorksheetPurchaseAction } from "@/features/worksheets/components/WorksheetPurchaseAction";
-import type { Worksheet } from "@/shared/types/worksheet";
+import type { IWorksheet } from "@/shared/types/worksheet";
 
-export default function WorksheetDetail({
-  worksheet,
-}: {
-  worksheet: Worksheet;
-}) {
+interface IWorksheetDetailProps {
+  worksheet: IWorksheet;
+}
+
+export const WorksheetDetail = ({ worksheet }: IWorksheetDetailProps) => {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
       <div className="border rounded-lg p-4 bg-gray-50 flex flex-col items-center">
@@ -48,4 +48,4 @@ export default function WorksheetDetail({
       </div>
     </div>
   );
-}
+};

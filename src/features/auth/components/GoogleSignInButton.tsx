@@ -18,7 +18,7 @@ const GOOGLE_BUTTON_TEXT: Record<
 const GOOGLE_POPUP_ERROR = "Google sign-in was cancelled or failed.";
 const UNKNOWN_ERROR = "Something went wrong. Please try again.";
 
-interface GoogleSignInButtonProps {
+interface IGoogleSignInButtonProps {
   mode: GoogleSignInMode;
   onSignedIn: () => void;
 }
@@ -26,10 +26,10 @@ interface GoogleSignInButtonProps {
 // Smart component: owns the Google popup and the API exchange. The button
 // itself is Google's own iframe, which their branding rules require us to
 // use as-is rather than restyling our Button.
-export function GoogleSignInButton({
+export const GoogleSignInButton = ({
   mode,
   onSignedIn,
-}: GoogleSignInButtonProps) {
+}: IGoogleSignInButtonProps) => {
   const { signInWithGoogle, isSigningIn, signInError } = useGoogleSignIn();
   const [popupFailed, setPopupFailed] = useState(false);
 
@@ -82,4 +82,4 @@ export function GoogleSignInButton({
       </div>
     </GoogleOAuthProvider>
   );
-}
+};

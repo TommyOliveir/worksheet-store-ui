@@ -19,7 +19,7 @@ const registerSchema = z.object({
 
 type RegisterFormValues = z.infer<typeof registerSchema>;
 
-export function RegisterForm() {
+export const RegisterForm = () => {
   const router = useRouter();
   const {
     register: registerUser,
@@ -120,4 +120,4 @@ export function RegisterForm() {
       </p>
     </div>
   );
-}
+};

@@ -15,27 +15,27 @@ import { AuthActions } from "@/shared/components/layout/AuthActions";
 import { AuthPlaceholder } from "@/shared/components/layout/AuthPlaceholder";
 import { BrandLogo } from "@/shared/components/layout/BrandLogo";
 import { NavLinks } from "@/shared/components/layout/NavLinks";
-import type { AuthUser } from "@/features/auth/types/auth.types";
-import type { AuthNavState, NavLink } from "@/shared/types/navigation";
+import type { IAuthUser } from "@/shared/types/user";
+import type { AuthNavState, INavLink } from "@/shared/types/navigation";
 
-interface MobileNavProps {
-  links: NavLink[];
+interface IMobileNavProps {
+  links: INavLink[];
   pathname: string;
   authState: AuthNavState;
-  user: AuthUser | null;
+  user: IAuthUser | null;
   isLoggingOut: boolean;
   onLogout: () => void;
 }
 
 // Presentational: the only state it owns is whether the sheet is open.
-export function MobileNav({
+export const MobileNav = ({
   links,
   pathname,
   authState,
   user,
   isLoggingOut,
   onLogout,
-}: MobileNavProps) {
+}: IMobileNavProps) => {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
@@ -102,4 +102,4 @@ export function MobileNav({
       </SheetContent>
     </Sheet>
   );
-}
+};

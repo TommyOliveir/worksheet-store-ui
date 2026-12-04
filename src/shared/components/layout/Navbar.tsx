@@ -18,7 +18,7 @@ import type { AuthNavState } from "@/shared/types/navigation";
 
 // Smart component: reads the session, cart and route, and hands plain props
 // to the presentational pieces.
-export default function Navbar() {
+export const Navbar = () => {
   const pathname = usePathname();
   const { cart, toggleCart } = useCartStore();
   const { user, isAuthenticated, isHydrated } = useAuth();
@@ -76,4 +76,4 @@ export default function Navbar() {
       </div>
     </header>
   );
-}
+};

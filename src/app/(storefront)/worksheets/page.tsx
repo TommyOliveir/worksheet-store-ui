@@ -1,8 +1,8 @@
 import Image from "next/image";
-import WorksheetGrid from "@/features/worksheets/components/WorksheetGrid";
-import { fetchWorksheets } from "@/features/worksheets/queries/worksheetQueries";
+import { WorksheetGrid } from "@/features/worksheets/components/WorksheetGrid";
+import { fetchWorksheets } from "@/features/worksheets/api/worksheets";
 
-export default async function WorksheetsPage() {
+const WorksheetsPage = async () => {
   const worksheets = await fetchWorksheets();
 
   return (
@@ -30,4 +30,6 @@ export default async function WorksheetsPage() {
       </div>
     </div>
   );
-}
+};
+
+export default WorksheetsPage;

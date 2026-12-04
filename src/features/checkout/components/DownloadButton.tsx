@@ -4,11 +4,11 @@ import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useDownloadWorksheet } from "@/features/checkout/hooks/useDownloadWorksheet";
 
-interface DownloadButtonProps {
+interface IDownloadButtonProps {
   worksheetId: string;
 }
 
-export function DownloadButton({ worksheetId }: DownloadButtonProps) {
+export const DownloadButton = ({ worksheetId }: IDownloadButtonProps) => {
   const { mutate, isPending, isError } = useDownloadWorksheet();
 
   const handleClick = () => {
@@ -43,4 +43,4 @@ export function DownloadButton({ worksheetId }: DownloadButtonProps) {
       )}
     </div>
   );
-}
+};

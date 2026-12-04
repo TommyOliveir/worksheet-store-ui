@@ -1,4 +1,4 @@
-export default function AdminDashboardPage() {
+const AdminDashboardPage = () => {
   return (
     <div>
       <h1 className="text-2xl font-bold mb-4">Store Overview</h1>
@@ -12,10 +12,14 @@ export default function AdminDashboardPage() {
           <p className="text-3xl font-bold text-slate-900 mt-2">0</p>
         </div>
         <div className="bg-white p-6 rounded-lg border shadow-sm">
-          <h3 className="text-sm font-medium text-slate-500">Active Worksheets</h3>
+          <h3 className="text-sm font-medium text-slate-500">
+            Active Worksheets
+          </h3>
           <p className="text-3xl font-bold text-slate-900 mt-2">0</p>
         </div>
       </div>
     </div>
   );
-}
+};
+
+export default AdminDashboardPage;

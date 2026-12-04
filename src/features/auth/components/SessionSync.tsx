@@ -13,7 +13,7 @@ import { setUnauthorizedHandler } from "@/shared/api/session-events";
  * logout elsewhere) or has lapsed. Without this the app keeps its user and
  * goes on rendering a signed-in UI that can't load anything.
  */
-export function SessionSync() {
+export const SessionSync = () => {
   const { user, logout } = useAuth();
   const queryClient = useQueryClient();
   const router = useRouter();
@@ -43,4 +43,4 @@ export function SessionSync() {
   }, [logout, queryClient, router, pathname]);
 
   return null;
-}
+};

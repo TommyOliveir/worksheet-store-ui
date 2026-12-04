@@ -19,7 +19,7 @@ const loginSchema = z.object({
 
 type LoginFormValues = z.infer<typeof loginSchema>;
 
-export function LoginForm() {
+export const LoginForm = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { login, isLoggingIn, loginError } = useLogin();
@@ -100,4 +100,4 @@ export function LoginForm() {
       </p>
     </div>
   );
-}
+};

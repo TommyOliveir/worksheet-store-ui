@@ -129,3 +129,17 @@ export function post<TResponse, TBody>(
     ...options,
   });
 }
+
+// Multipart upload. The body is sent as-is so the browser sets the
+// Content-Type with its boundary itself.
+export function postForm<TResponse>(
+  url: string,
+  body: FormData,
+  options?: RequestOptions,
+): Promise<TResponse> {
+  return request<TResponse>(url, {
+    method: "POST",
+    body,
+    ...options,
+  });
+}

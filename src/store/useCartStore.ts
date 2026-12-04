@@ -1,13 +1,13 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { Worksheet } from "@/shared/types/worksheet";
+import type { IWorksheet } from "@/shared/types/worksheet";
 
-interface CartState {
-  cart: Worksheet[];
+interface ICartState {
+  cart: IWorksheet[];
   isOpen: boolean;
   // Set when removeOwnedItems took something out, so the cart can say why.
   removedOwned: boolean;
-  addToCart: (item: Worksheet) => void;
+  addToCart: (item: IWorksheet) => void;
   removeFromCart: (id: string) => void;
   removeOwnedItems: (ownedIds: ReadonlySet<string>) => void;
   clearCart: () => void;
@@ -16,7 +16,7 @@ interface CartState {
   getTotal: () => number;
 }
 
-export const useCartStore = create<CartState>()(
+export const useCartStore = create<ICartState>()(
   persist(
     (set, get) => ({
       cart: [],

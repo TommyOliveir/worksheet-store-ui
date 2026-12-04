@@ -1,7 +1,7 @@
 import { ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-interface CartButtonProps {
+interface ICartButtonProps {
   count: number;
   // The count comes from localStorage, which the server can't see; it is
   // only shown once rendering in the browser, so hydration matches.
@@ -9,7 +9,7 @@ interface CartButtonProps {
   onClick: () => void;
 }
 
-export const CartButton = ({ count, showCount, onClick }: CartButtonProps) => {
+export const CartButton = ({ count, showCount, onClick }: ICartButtonProps) => {
   const hasItems = showCount && count > 0;
 
   return (

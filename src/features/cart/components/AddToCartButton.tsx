@@ -1,17 +1,17 @@
 "use client";
 
 import { useCartStore } from "@/store/useCartStore";
-import { Worksheet } from "@/shared/types/worksheet";
+import type { IWorksheet } from "@/shared/types/worksheet";
 
-interface AddToCartButtonProps {
-  worksheet: Worksheet;
+interface IAddToCartButtonProps {
+  worksheet: IWorksheet;
   disabled?: boolean;
 }
 
-export default function AddToCartButton({
+export const AddToCartButton = ({
   worksheet,
   disabled = false,
-}: AddToCartButtonProps) {
+}: IAddToCartButtonProps) => {
   const { addToCart, cart } = useCartStore();
   const inCart = cart.some((item) => item.id === worksheet.id);
 
@@ -24,4 +24,4 @@ export default function AddToCartButton({
       {inCart ? "In Your Cart" : "Add to Cart"}
     </button>
   );
-}
+};

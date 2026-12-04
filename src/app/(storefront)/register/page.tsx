@@ -1,5 +1,7 @@
 import { RegisterForm } from "@/features/auth/components/RegisterForm";
 
-export default function RegisterPage() {
+const RegisterPage = () => {
   return <RegisterForm />;
-}
+};
+
+export default RegisterPage;

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { isActivePath } from "@/shared/components/layout/navLinks";
-import type { NavLink, NavOrientation } from "@/shared/types/navigation";
+import type { INavLink, NavOrientation } from "@/shared/types/navigation";
 
 const ORIENTATION_STYLES: Record<
   NavOrientation,
@@ -16,8 +16,8 @@ const LINK_STATE_STYLES = {
   inactive: "text-slate-600 hover:bg-slate-100 hover:text-slate-900",
 } as const;
 
-interface NavLinksProps {
-  links: NavLink[];
+interface INavLinksProps {
+  links: INavLink[];
   pathname: string;
   orientation: NavOrientation;
   onNavigate?: () => void;
@@ -28,7 +28,7 @@ export const NavLinks = ({
   pathname,
   orientation,
   onNavigate,
-}: NavLinksProps) => {
+}: INavLinksProps) => {
   const styles = ORIENTATION_STYLES[orientation];
 
   return (

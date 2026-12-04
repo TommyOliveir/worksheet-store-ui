@@ -1,5 +1,4 @@
 import { API_BASE_URL } from "./config";
-import { ENDPOINTS } from "./endpoints";
 
 let inFlight: Promise<boolean> | null = null;
 
@@ -14,7 +13,7 @@ let inFlight: Promise<boolean> | null = null;
  * another tab refreshed first and its new cookies are already in the browser.
  */
 export function refreshSession(): Promise<boolean> {
-  inFlight ??= fetch(`${API_BASE_URL}${ENDPOINTS.auth.refresh}`, {
+  inFlight ??= fetch(`${API_BASE_URL}/auth/refresh`, {
     method: "POST",
     credentials: "include",
   })

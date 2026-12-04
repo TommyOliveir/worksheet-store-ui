@@ -8,12 +8,12 @@ const LAYOUT_STYLES: Record<NavOrientation, { group: string; button: string }> =
     column: { group: "flex flex-col gap-2", button: "w-full" },
   };
 
-interface AuthActionsProps {
+interface IAuthActionsProps {
   orientation: NavOrientation;
   onNavigate?: () => void;
 }
 
-export const AuthActions = ({ orientation, onNavigate }: AuthActionsProps) => {
+export const AuthActions = ({ orientation, onNavigate }: IAuthActionsProps) => {
   const styles = LAYOUT_STYLES[orientation];
 
   return (

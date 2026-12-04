@@ -11,7 +11,7 @@
 - **Dumb Component Pattern:**
   ```tsx
   // Pure UI - receives data and event handlers
-  export const UserCard = ({ name, role, onSelect }: UserCardProps) => (
+  export const UserCard = ({ name, role, onSelect }: IUserCardProps) => (
     <div onClick={onSelect}>
       <h3>{name}</h3>
       <p>{role}</p>
@@ -21,7 +21,7 @@
 - **Smart Component Pattern:**
   ```tsx
   // Container - owns hooks, data fetching and orchestration
-  export default function MyPurchasesContent() {
+  export const MyPurchasesContent = () => {
     const { user, isAuthenticated } = useAuth();
     const { data, isPending } = useMyOrders(user?.id);
 
@@ -30,7 +30,7 @@
     }
 
     return <PurchaseList orders={data} />;
-  }
+  };
   ```
 - Data fetching goes through the feature's `hooks/` or `queries/` folder (React Query), never directly inside a Dumb component.
 - In this repo, `StatusCard` and `WorksheetCard` are Dumb components; `MyPurchasesContent` and `OrderSuccessContent` are Smart components.
@@ -59,7 +59,7 @@
   ```
 - **Strategy objects** for behavior that varies by type:
   ```ts
-  type ExportStrategy = (worksheet: Worksheet) => Promise<void>;
+  type ExportStrategy = (worksheet: IWorksheet) => Promise<void>;
 
   const exportStrategies: Record<ExportFormat, ExportStrategy> = {
     pdf: downloadPdf,
@@ -69,3 +69,25 @@
   await exportStrategies[format](worksheet);
   ```
 - Typing the map as `Record<Union, ...>` makes TypeScript flag a missing case when a new status or format is added.
+
+## 5. Decided Conventions
+
+- **One HTTP client:** all API calls go through the fetch-based `src/shared/api/client.ts` (`get`, `post`, `postForm`). Don't add axios or a second client: this one also works in Server Components and already handles token refresh, `requiresAuth` and `skipAuthRedirect`.
+  ```ts
+  // features/worksheets/api/worksheets.ts
+  export function createWorksheet(formData: FormData): Promise<IWorksheet> {
+    return postForm<IWorksheet>("/worksheets", formData);
+  }
+  ```
+- **Query keys per feature:** each feature defines its keys in `src/features/<x>/queries/<x>Queries.ts` (e.g. `orderKeys` in `orderQueries.ts`, `checkoutKeys` in `checkoutQueries.ts`). No central `queryKeys` file in `shared/`, and no inline key arrays: hooks and `invalidateQueries` both use the factory.
+  ```ts
+  export const orderKeys = {
+    mine: () => ["orders", "mine"] as const,
+    mineFor: (userId: string | undefined) =>
+      [...orderKeys.mine(), userId] as const,
+  };
+
+  queryClient.invalidateQueries({ queryKey: orderKeys.mine() });
+  ```
+- **Imports:** use the `@/` alias for anything outside the file's own folder (`@/features/auth/context/AuthContext`, never `../context/AuthContext`). Only a sibling file in the same folder is imported relatively, by file name (`./WorksheetCard`).
+- **Component props:** every feature and shared component declares a named `I<Component>Props` interface above the component, never an inline object type (`({ worksheet }: IWorksheetCardProps)`, not `({ worksheet }: { worksheet: IWorksheet })`). Next.js route files (`page.tsx`, `layout.tsx`, `error.tsx`) may keep inline types for `children` and `params`.

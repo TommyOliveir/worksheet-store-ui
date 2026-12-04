@@ -1,8 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
-import type { Worksheet } from "@/shared/types/worksheet";
+import type { IWorksheet } from "@/shared/types/worksheet";
 
-export default function WorksheetCard({ worksheet }: { worksheet: Worksheet }) {
+interface IWorksheetCardProps {
+  worksheet: IWorksheet;
+}
+
+export const WorksheetCard = ({ worksheet }: IWorksheetCardProps) => {
   return (
     <div className="border rounded-lg bg-white overflow-hidden shadow-sm flex flex-col w-full">
       <div className="relative w-full h-48 bg-slate-100">
@@ -38,4 +42,4 @@ export default function WorksheetCard({ worksheet }: { worksheet: Worksheet }) {
       </div>
     </div>
   );
-}
+};

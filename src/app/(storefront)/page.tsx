@@ -1,11 +1,11 @@
 import Link from "next/link";
-import WorksheetGrid from "@/features/worksheets/components/WorksheetGrid";
-import { fetchWorksheets } from "@/features/worksheets/queries/worksheetQueries";
+import { WorksheetGrid } from "@/features/worksheets/components/WorksheetGrid";
+import { fetchWorksheets } from "@/features/worksheets/api/worksheets";
 import Image from "next/image";
 
 const FEATURED_LIMIT = 3;
 
-export default async function HomePage() {
+const HomePage = async () => {
   const worksheets = await fetchWorksheets();
   const featured = worksheets.slice(0, FEATURED_LIMIT);
 
@@ -92,4 +92,6 @@ export default async function HomePage() {
       </section>
     </div>
   );
-}
+};
+
+export default HomePage;

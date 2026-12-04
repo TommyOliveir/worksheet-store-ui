@@ -1,10 +1,10 @@
 // Shared: the worksheets catalog, the cart store and checkout all read this.
-export interface WorksheetAuthor {
+export interface IWorksheetAuthor {
   id: string;
   fullName: string;
 }
 
-export interface Worksheet {
+export interface IWorksheet {
   id: string;
   slug: string;
   title: string;
@@ -13,7 +13,7 @@ export interface Worksheet {
   gradeLevel: string;
   subject: string;
   previewImageUrl: string;
-  author: WorksheetAuthor;
+  author: IWorksheetAuthor;
   createdAt: string;
   updatedAt: string;
 }

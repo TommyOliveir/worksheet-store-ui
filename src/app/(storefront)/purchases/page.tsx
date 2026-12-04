@@ -1,5 +1,7 @@
-import MyPurchasesContent from "@/features/orders/components/MyPurchasesContent";
+import { MyPurchasesContent } from "@/features/orders/components/MyPurchasesContent";
 
-export default function PurchasesPage() {
+const PurchasesPage = () => {
   return <MyPurchasesContent />;
-}
+};
+
+export default PurchasesPage;

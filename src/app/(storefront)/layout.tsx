@@ -1,11 +1,7 @@
-import Navbar from "@/shared/components/layout/Navbar";
-import CartDrawer from "@/features/cart/components/CartDrawer";
+import { Navbar } from "@/shared/components/layout/Navbar";
+import { CartDrawer } from "@/features/cart/components/CartDrawer";
 
-export default function StorefrontLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+const StorefrontLayout = ({ children }: { children: React.ReactNode }) => {
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
@@ -17,4 +13,6 @@ export default function StorefrontLayout({
       </footer>
     </div>
   );
-}
+};
+
+export default StorefrontLayout;

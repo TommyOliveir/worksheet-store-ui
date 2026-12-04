@@ -2,8 +2,8 @@
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import { useAuth } from "../context/AuthContext";
-import { logoutMutationOptions } from "../queries/authQueries";
+import { useAuth } from "@/features/auth/context/AuthContext";
+import { logout } from "@/features/auth/api/auth";
 import { useCartStore } from "@/store/useCartStore";
 
 export function useLogout() {
@@ -13,7 +13,7 @@ export function useLogout() {
   const router = useRouter();
 
   const mutation = useMutation({
-    ...logoutMutationOptions(),
+    mutationFn: logout,
     // onSettled, not onSuccess. The server revoking the session is what ends
     // it, but if that request never lands we still clear this browser rather
     // than strand someone in a signed-in UI they can't sign out of.

@@ -1,19 +1,50 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
-import { CircleCheckBig, Clock, Loader2, LogIn, XCircle } from "lucide-react";
+import { Clock, LogIn, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCartStore } from "@/store/useCartStore";
+import { StatusCard } from "@/shared/components/StatusCard";
+import { ContinueShoppingButton } from "@/shared/components/ContinueShoppingButton";
 import { useAuth } from "@/features/auth/context/AuthContext";
+import { orderKeys } from "@/features/orders/queries/orderQueries";
 import { useVerifyCheckoutSession } from "@/features/checkout/hooks/useVerifyCheckoutSession";
-import { StatusCard } from "@/features/checkout/components/StatusCard";
-import { ContinueShoppingButton } from "@/features/checkout/components/ContinueShoppingButton";
-import { DownloadButton } from "@/features/checkout/components/DownloadButton";
+import { OrderSummary } from "@/features/checkout/components/OrderSummary";
+import { VerifyingPaymentCard } from "@/features/checkout/components/VerifyingPaymentCard";
+import type {
+  CheckoutSessionStatus,
+  IVerifiedCheckoutSession,
+} from "@/features/checkout/types/order.types";
 
-export default function OrderSuccessContent() {
+const SESSION_STATUS_VIEWS: Record<
+  CheckoutSessionStatus,
+  (session: IVerifiedCheckoutSession) => ReactNode
+> = {
+  pending: () => (
+    <StatusCard
+      icon={<Clock className="size-12 text-muted-foreground" />}
+      title="Payment processing"
+      description="Your payment is still being processed. This page will update automatically as soon as it's confirmed."
+    >
+      <ContinueShoppingButton />
+    </StatusCard>
+  ),
+  failed: () => (
+    <StatusCard
+      icon={<XCircle className="size-12 text-destructive" />}
+      title="Payment was not completed"
+      description="Your payment could not be confirmed. You have not been charged. Please try checking out again."
+    >
+      <ContinueShoppingButton />
+    </StatusCard>
+  ),
+  paid: (session) => <OrderSummary order={session} />,
+};
+
+export const OrderSuccessContent = () => {
   const searchParams = useSearchParams();
   const sessionId = searchParams.get("session_id");
   const clearCart = useCartStore((state) => state.clearCart);
@@ -28,7 +59,7 @@ export default function OrderSuccessContent() {
       clearCart();
       // Purchases are cached for minutes; without this the product page
       // would still offer "Add to Cart" for what was just bought.
-      queryClient.invalidateQueries({ queryKey: ["orders", "mine"] });
+      queryClient.invalidateQueries({ queryKey: orderKeys.mine() });
     }
   }, [data?.status, clearCart, queryClient]);
 
@@ -70,13 +101,7 @@ export default function OrderSuccessContent() {
   }
 
   if (isPending) {
-    return (
-      <StatusCard
-        icon={<Loader2 className="size-12 text-primary animate-spin" />}
-        title="Verifying your payment..."
-        description="Hang tight while we confirm your order with Stripe. This only takes a moment."
-      />
-    );
+    return <VerifyingPaymentCard />;
   }
 
   if (isError) {
@@ -104,77 +129,5 @@ export default function OrderSuccessContent() {
     );
   }
 
-  if (!data) {
-    return null;
-  }
-
-  if (data.status === "pending") {
-    return (
-      <StatusCard
-        icon={<Clock className="size-12 text-muted-foreground" />}
-        title="Payment processing"
-        description="Your payment is still being processed. This page will update automatically as soon as it's confirmed."
-      >
-        <ContinueShoppingButton />
-      </StatusCard>
-    );
-  }
-
-  if (data.status === "failed") {
-    return (
-      <StatusCard
-        icon={<XCircle className="size-12 text-destructive" />}
-        title="Payment was not completed"
-        description="Your payment could not be confirmed. You have not been charged. Please try checking out again."
-      >
-        <ContinueShoppingButton />
-      </StatusCard>
-    );
-  }
-
-  return (
-    <div className="max-w-2xl mx-auto my-16 bg-card text-card-foreground p-8 border border-border rounded-xl shadow-sm">
-      <div className="text-center">
-        <div className="flex justify-center mb-4">
-          <CircleCheckBig className="size-12 text-emerald-500" />
-        </div>
-        <h1 className="text-2xl font-bold">Thank you for your purchase!</h1>
-        <p className="text-muted-foreground mt-2">
-          {data.email
-            ? `A receipt and download links have been sent to ${data.email}.`
-            : "A receipt and download links have been sent to your email address."}
-        </p>
-      </div>
-
-      <div className="mt-8 border-t border-border pt-6">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-4">
-          Order summary
-        </h2>
-        <ul className="flex flex-col gap-3">
-          {data.items.map((item) => (
-            <li
-              key={item.id}
-              className="flex items-center justify-between gap-4"
-            >
-              <span className="font-medium">{item.title}</span>
-              <div className="flex items-center gap-4">
-                <span className="text-muted-foreground">
-                  ${item.price.toFixed(2)}
-                </span>
-                <DownloadButton worksheetId={item.worksheetId} />
-              </div>
-            </li>
-          ))}
-        </ul>
-        <div className="flex items-center justify-between font-bold text-lg mt-4 pt-4 border-t border-border">
-          <span>Total paid</span>
-          <span>${data.total.toFixed(2)}</span>
-        </div>
-      </div>
-
-      <div className="mt-8 text-center">
-        <ContinueShoppingButton />
-      </div>
-    </div>
-  );
-}
+  return SESSION_STATUS_VIEWS[data.status](data);
+};

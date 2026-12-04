@@ -8,31 +8,34 @@ import {
   useMemo,
   useState,
 } from "react";
-import { AuthResponse, AuthUser } from "@/features/auth/types/auth.types";
-import { get } from "@/shared/api/client";
-import { ENDPOINTS } from "@/shared/api/endpoints";
+import type { IAuthUser } from "@/shared/types/user";
+import type { IAuthResponse } from "@/features/auth/types/auth.types";
+import { fetchMe } from "@/features/auth/api/auth";
 
-interface AuthContextValue {
-  user: AuthUser | null;
+interface IAuthContextValue {
+  user: IAuthUser | null;
   isAuthenticated: boolean;
   isHydrated: boolean;
-  setSession: (session: AuthResponse) => void;
+  setSession: (session: IAuthResponse) => void;
   logout: () => void;
 }
 
-const AuthContext = createContext<AuthContextValue | null>(null);
+const AuthContext = createContext<IAuthContextValue | null>(null);
 
-export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<AuthUser | null>(null);
+interface IAuthProviderProps {
+  children: React.ReactNode;
+}
+
+export const AuthProvider = ({ children }: IAuthProviderProps) => {
+  const [user, setUser] = useState<IAuthUser | null>(null);
   const [isHydrated, setIsHydrated] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
 
     // The session lives in httpOnly cookies this code can't read, so the only
-    // way to learn who is signed in is to ask the API. A 401 here just means
-    // nobody is, which is not a lost session to redirect over.
-    get<AuthUser>(ENDPOINTS.users.me, { skipAuthRedirect: true })
+    // way to learn who is signed in is to ask the API.
+    fetchMe()
       .then(
         (me) => {
           if (!cancelled) setUser(me);
@@ -48,7 +51,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  const setSession = useCallback((session: AuthResponse) => {
+  const setSession = useCallback((session: IAuthResponse) => {
     setUser(session.user);
   }, []);
 
@@ -70,9 +73,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
-}
+};
 
-export function useAuth(): AuthContextValue {
+export function useAuth(): IAuthContextValue {
   const ctx = useContext(AuthContext);
   if (!ctx) {
     throw new Error("useAuth must be used within an AuthProvider");

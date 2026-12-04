@@ -1,8 +1,8 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useAuth } from "../context/AuthContext";
-import { googleLoginMutationOptions } from "../queries/authQueries";
+import { useAuth } from "@/features/auth/context/AuthContext";
+import { loginWithGoogle } from "@/features/auth/api/auth";
 
 // Named apart from @react-oauth/google's own `useGoogleLogin`.
 export function useGoogleSignIn() {
@@ -10,7 +10,7 @@ export function useGoogleSignIn() {
   const queryClient = useQueryClient();
 
   const mutation = useMutation({
-    ...googleLoginMutationOptions(),
+    mutationFn: loginWithGoogle,
     onSuccess: (session) => {
       // As in useLogin: nothing cached for a previous user may leak through.
       queryClient.clear();

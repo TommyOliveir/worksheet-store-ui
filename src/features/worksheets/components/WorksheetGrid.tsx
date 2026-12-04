@@ -1,13 +1,15 @@
-import type { Worksheet } from "@/shared/types/worksheet";
-import WorksheetCard from "./WorksheetCard";
+import type { IWorksheet } from "@/shared/types/worksheet";
+import { WorksheetCard } from "./WorksheetCard";
 
-export default function WorksheetGrid({
+interface IWorksheetGridProps {
+  worksheets: IWorksheet[];
+  emptyMessage?: string;
+}
+
+export const WorksheetGrid = ({
   worksheets,
   emptyMessage = "No worksheets found.",
-}: {
-  worksheets: Worksheet[];
-  emptyMessage?: string;
-}) {
+}: IWorksheetGridProps) => {
   if (worksheets.length === 0) {
     return <p className="text-slate-500">{emptyMessage}</p>;
   }
@@ -19,4 +21,4 @@ export default function WorksheetGrid({
       ))}
     </div>
   );
-}
+};

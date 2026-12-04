@@ -1,7 +1,7 @@
 // Who a navbar link is shown to.
 export type NavVisibility = "always" | "signedIn";
 
-export interface NavLink {
+export interface INavLink {
   href: string;
   label: string;
   visibility: NavVisibility;

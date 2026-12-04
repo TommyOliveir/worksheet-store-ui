@@ -2,15 +2,15 @@
 
 import type { ReactNode } from "react";
 import { CheckCircle2 } from "lucide-react";
-import AddToCartButton from "@/features/cart/components/AddToCartButton";
+import { AddToCartButton } from "@/features/cart/components/AddToCartButton";
 import { DownloadButton } from "@/features/checkout/components/DownloadButton";
 import { useOwnedWorksheetIds } from "@/features/orders/hooks/useOwnedWorksheetIds";
-import type { Worksheet } from "@/shared/types/worksheet";
+import type { IWorksheet } from "@/shared/types/worksheet";
 import type { PurchaseActionState } from "@/features/worksheets/types/worksheet.types";
 
 const PURCHASE_ACTIONS: Record<
   PurchaseActionState,
-  (worksheet: Worksheet) => ReactNode
+  (worksheet: IWorksheet) => ReactNode
 > = {
   // Disabled rather than hidden, so the layout doesn't jump, and an owned
   // worksheet can't slip into the cart while the orders are loading.
@@ -27,13 +27,15 @@ const PURCHASE_ACTIONS: Record<
   available: (worksheet) => <AddToCartButton worksheet={worksheet} />,
 };
 
+interface IWorksheetPurchaseActionProps {
+  worksheet: IWorksheet;
+}
+
 // Smart component: decides from the viewer's purchases whether the product
 // page offers "Add to Cart" or a download.
-export function WorksheetPurchaseAction({
+export const WorksheetPurchaseAction = ({
   worksheet,
-}: {
-  worksheet: Worksheet;
-}) {
+}: IWorksheetPurchaseActionProps) => {
   const { ownedIds, isLoading } = useOwnedWorksheetIds();
 
   const state: PurchaseActionState = isLoading
@@ -43,4 +45,4 @@ export function WorksheetPurchaseAction({
       : "available";
 
   return PURCHASE_ACTIONS[state](worksheet);
-}
+};

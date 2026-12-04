@@ -1,15 +1,15 @@
 import { cache } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import WorksheetDetail from "@/features/worksheets/components/WorksheetDetail";
-import { fetchWorksheetBySlug } from "@/features/worksheets/queries/worksheetQueries";
+import { WorksheetDetail } from "@/features/worksheets/components/WorksheetDetail";
+import { fetchWorksheetBySlug } from "@/features/worksheets/api/worksheets";
 import { ApiError } from "@/shared/api/client";
-import type { Worksheet } from "@/shared/types/worksheet";
+import type { IWorksheet } from "@/shared/types/worksheet";
 
 // Memoized per request so generateMetadata and the page share one fetch.
 // Resolving here also settles the 404 before the response starts streaming,
 // which is what lets notFound() set a real 404 status.
-const getWorksheet = cache((slug: string): Promise<Worksheet> =>
+const getWorksheet = cache((slug: string): Promise<IWorksheet> =>
   fetchWorksheetBySlug(slug).catch((error: unknown) => {
     if (error instanceof ApiError && error.status === 404) {
       notFound();
@@ -32,11 +32,11 @@ export async function generateMetadata({
   };
 }
 
-export default async function WorksheetDetailPage({
+const WorksheetDetailPage = async ({
   params,
 }: {
   params: Promise<{ slug: string }>;
-}) {
+}) => {
   const { slug } = await params;
   const worksheet = await getWorksheet(slug);
 
@@ -45,4 +45,6 @@ export default async function WorksheetDetailPage({
       <WorksheetDetail worksheet={worksheet} />
     </main>
   );
-}
+};
+
+export default WorksheetDetailPage;

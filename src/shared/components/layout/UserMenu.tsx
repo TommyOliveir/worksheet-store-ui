@@ -10,15 +10,15 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { getInitials } from "@/shared/lib/initials";
-import type { AuthUser } from "@/features/auth/types/auth.types";
+import type { IAuthUser } from "@/shared/types/user";
 
-interface UserMenuProps {
-  user: AuthUser;
+interface IUserMenuProps {
+  user: IAuthUser;
   isLoggingOut: boolean;
   onLogout: () => void;
 }
 
-export const UserMenu = ({ user, isLoggingOut, onLogout }: UserMenuProps) => (
+export const UserMenu = ({ user, isLoggingOut, onLogout }: IUserMenuProps) => (
   <DropdownMenu>
     <DropdownMenuTrigger
       aria-label="Account menu"
