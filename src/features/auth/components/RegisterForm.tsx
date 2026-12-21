@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { useRegister } from "@/features/auth/hooks/useRegister";
 import { authErrorMessage } from "@/features/auth/lib/authErrorMessage";
 import { PASSWORD_MIN_LENGTH } from "@/features/auth/constants/password";
@@ -60,11 +61,12 @@ export const RegisterForm = () => {
           <label htmlFor="fullName" className="text-sm font-medium">
             Full name
           </label>
-          <input
+          <Input
             id="fullName"
             type="text"
             autoComplete="name"
-            className="h-9 rounded-lg border border-border bg-background px-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="h-9"
+            aria-invalid={Boolean(errors.fullName)}
             {...register("fullName")}
           />
           {errors.fullName && (
@@ -77,11 +79,12 @@ export const RegisterForm = () => {
           <label htmlFor="email" className="text-sm font-medium">
             Email
           </label>
-          <input
+          <Input
             id="email"
             type="email"
             autoComplete="email"
-            className="h-9 rounded-lg border border-border bg-background px-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="h-9"
+            aria-invalid={Boolean(errors.email)}
             {...register("email")}
           />
           {errors.email && (
@@ -92,11 +95,12 @@ export const RegisterForm = () => {
           <label htmlFor="password" className="text-sm font-medium">
             Password
           </label>
-          <input
+          <Input
             id="password"
             type="password"
             autoComplete="new-password"
-            className="h-9 rounded-lg border border-border bg-background px-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="h-9"
+            aria-invalid={Boolean(errors.password)}
             {...register("password")}
           />
           {errors.password && (

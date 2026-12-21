@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { useLogin } from "@/features/auth/hooks/useLogin";
 import { safeRedirectPath } from "@/features/auth/lib/safeRedirect";
 import { authErrorMessage } from "@/features/auth/lib/authErrorMessage";
@@ -56,11 +57,12 @@ export const LoginForm = () => {
           <label htmlFor="email" className="text-sm font-medium">
             Email
           </label>
-          <input
+          <Input
             id="email"
             type="email"
             autoComplete="email"
-            className="h-9 rounded-lg border border-border bg-background px-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="h-9"
+            aria-invalid={Boolean(errors.email)}
             {...register("email")}
           />
           {errors.email && (
@@ -79,11 +81,12 @@ export const LoginForm = () => {
               Forgot password?
             </Link>
           </div>
-          <input
+          <Input
             id="password"
             type="password"
             autoComplete="current-password"
-            className="h-9 rounded-lg border border-border bg-background px-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="h-9"
+            aria-invalid={Boolean(errors.password)}
             {...register("password")}
           />
           {errors.password && (
