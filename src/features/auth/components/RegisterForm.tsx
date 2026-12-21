@@ -6,8 +6,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
-import { ApiError } from "@/shared/api/client";
 import { useRegister } from "@/features/auth/hooks/useRegister";
+import { authErrorMessage } from "@/features/auth/lib/authErrorMessage";
 import { AuthDivider } from "@/features/auth/components/AuthDivider";
 import { GoogleSignInButton } from "@/features/auth/components/GoogleSignInButton";
 
@@ -40,11 +40,7 @@ export const RegisterForm = () => {
     registerUser(values, { onSuccess: goToWorksheets });
   };
 
-  const errorMessage = registerError
-    ? registerError instanceof ApiError
-      ? registerError.message
-      : "Something went wrong. Please try again."
-    : null;
+  const errorMessage = authErrorMessage(registerError);
 
   return (
     <div className="max-w-sm mx-auto my-16 bg-card text-card-foreground p-8 border border-border rounded-xl shadow-sm">

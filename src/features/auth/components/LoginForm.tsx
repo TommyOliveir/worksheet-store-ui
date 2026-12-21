@@ -6,9 +6,9 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
-import { ApiError } from "@/shared/api/client";
 import { useLogin } from "@/features/auth/hooks/useLogin";
 import { safeRedirectPath } from "@/features/auth/lib/safeRedirect";
+import { authErrorMessage } from "@/features/auth/lib/authErrorMessage";
 import { AuthDivider } from "@/features/auth/components/AuthDivider";
 import { GoogleSignInButton } from "@/features/auth/components/GoogleSignInButton";
 
@@ -37,11 +37,7 @@ export const LoginForm = () => {
     login(values, { onSuccess: goToRedirect });
   };
 
-  const errorMessage = loginError
-    ? loginError instanceof ApiError
-      ? loginError.message
-      : "Something went wrong. Please try again."
-    : null;
+  const errorMessage = authErrorMessage(loginError);
 
   return (
     <div className="max-w-sm mx-auto my-16 bg-card text-card-foreground p-8 border border-border rounded-xl shadow-sm">
