@@ -3,8 +3,11 @@ import { CartDrawer } from "@/features/cart/components/CartDrawer";
 import { EmailVerificationBanner } from "@/features/auth/components/EmailVerificationBanner";
 
 const StorefrontLayout = ({ children }: { children: React.ReactNode }) => {
+  // overflow-x-clip (not hidden, which would break the sticky navbar) trims
+  // full-bleed sections (w-screen) that are wider than the page by the
+  // scrollbar's width.
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen overflow-x-clip">
       <Navbar />
       <EmailVerificationBanner />
       <CartDrawer />
