@@ -15,7 +15,13 @@ export const metadata = {
 const RootLayout = ({ children }: { children: React.ReactNode }) => {
   return (
     <html lang="en" className={cn("font-sans", geist.variable)}>
-      <body className="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col">
+      {/* Browser extensions (e.g. ColorZilla's cz-shortcut-listen) add
+          attributes to <body> before React hydrates. This only ignores
+          attribute differences on <body> itself, not inside the page. */}
+      <body
+        className="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col"
+        suppressHydrationWarning
+      >
         <QueryProvider>
           <AuthProvider>
             <SessionSync />
