@@ -8,13 +8,19 @@ import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { useRegister } from "@/features/auth/hooks/useRegister";
 import { authErrorMessage } from "@/features/auth/lib/authErrorMessage";
+import { PASSWORD_MIN_LENGTH } from "@/features/auth/constants/password";
 import { AuthDivider } from "@/features/auth/components/AuthDivider";
 import { GoogleSignInButton } from "@/features/auth/components/GoogleSignInButton";
 
 const registerSchema = z.object({
   fullName: z.string().min(1, "Name is required"),
   email: z.string().email("Enter a valid email"),
-  password: z.string().min(6, "Password must be at least 6 characters"),
+  password: z
+    .string()
+    .min(
+      PASSWORD_MIN_LENGTH,
+      `Password must be at least ${PASSWORD_MIN_LENGTH} characters`,
+    ),
 });
 
 type RegisterFormValues = z.infer<typeof registerSchema>;

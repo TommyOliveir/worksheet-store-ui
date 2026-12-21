@@ -42,6 +42,11 @@ export const LoginForm = () => {
   return (
     <div className="max-w-sm mx-auto my-16 bg-card text-card-foreground p-8 border border-border rounded-xl shadow-sm">
       <h1 className="text-2xl font-bold text-center">Log in</h1>
+      {searchParams.get("reset") && (
+        <p className="mt-4 rounded-lg bg-green-50 px-3 py-2 text-sm text-green-800">
+          Your password has been changed. Log in with your new password.
+        </p>
+      )}
       <form
         onSubmit={handleSubmit(onSubmit)}
         className="mt-6 flex flex-col gap-4"
@@ -63,9 +68,17 @@ export const LoginForm = () => {
           )}
         </div>
         <div className="flex flex-col gap-1">
-          <label htmlFor="password" className="text-sm font-medium">
-            Password
-          </label>
+          <div className="flex items-center justify-between">
+            <label htmlFor="password" className="text-sm font-medium">
+              Password
+            </label>
+            <Link
+              href="/forgot-password"
+              className="text-xs text-primary hover:underline"
+            >
+              Forgot password?
+            </Link>
+          </div>
           <input
             id="password"
             type="password"

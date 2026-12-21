@@ -12,7 +12,7 @@ export function useLogoutAll() {
     mutationFn: logoutAll,
     // Unlike a single logout, a failure is not cleared away locally: the
     // other devices would still be signed in, and the user has to know.
-    onSuccess: clearLocalSession,
+    onSuccess: () => clearLocalSession(),
     onError: (error) => {
       // This session was already gone, so there is nothing left to sign out
       // from this browser.

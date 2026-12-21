@@ -12,7 +12,7 @@ export function useLogout() {
     // onSettled, not onSuccess. The server revoking the session is what ends
     // it, but if that request never lands we still clear this browser rather
     // than strand someone in a signed-in UI they can't sign out of.
-    onSettled: clearLocalSession,
+    onSettled: () => clearLocalSession(),
   });
 
   return {
