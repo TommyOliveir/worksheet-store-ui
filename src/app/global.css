@@ -4,6 +4,12 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Brand lavender, sampled from the left edge of public/hero-bg.jpg so a
+   solid block blends into the photo (catalog banner). */
+@theme {
+  --color-lavender: #d8c5e3;
+}
+
 @theme inline {
   --font-heading: var(--font-sans);
   --font-sans: var(--font-sans);

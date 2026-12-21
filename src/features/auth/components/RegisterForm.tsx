@@ -6,15 +6,22 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
-import { ApiError } from "@/shared/api/client";
+import { Input } from "@/components/ui/input";
 import { useRegister } from "@/features/auth/hooks/useRegister";
+import { authErrorMessage } from "@/features/auth/lib/authErrorMessage";
+import { PASSWORD_MIN_LENGTH } from "@/features/auth/constants/password";
 import { AuthDivider } from "@/features/auth/components/AuthDivider";
 import { GoogleSignInButton } from "@/features/auth/components/GoogleSignInButton";
 
 const registerSchema = z.object({
   fullName: z.string().min(1, "Name is required"),
   email: z.string().email("Enter a valid email"),
-  password: z.string().min(6, "Password must be at least 6 characters"),
+  password: z
+    .string()
+    .min(
+      PASSWORD_MIN_LENGTH,
+      `Password must be at least ${PASSWORD_MIN_LENGTH} characters`,
+    ),
 });
 
 type RegisterFormValues = z.infer<typeof registerSchema>;
@@ -40,11 +47,7 @@ export const RegisterForm = () => {
     registerUser(values, { onSuccess: goToWorksheets });
   };
 
-  const errorMessage = registerError
-    ? registerError instanceof ApiError
-      ? registerError.message
-      : "Something went wrong. Please try again."
-    : null;
+  const errorMessage = authErrorMessage(registerError);
 
   return (
     <div className="max-w-sm mx-auto my-16 bg-card text-card-foreground p-8 border border-border rounded-xl shadow-sm">
@@ -58,11 +61,12 @@ export const RegisterForm = () => {
           <label htmlFor="fullName" className="text-sm font-medium">
             Full name
           </label>
-          <input
+          <Input
             id="fullName"
             type="text"
             autoComplete="name"
-            className="h-9 rounded-lg border border-border bg-background px-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="h-9"
+            aria-invalid={Boolean(errors.fullName)}
             {...register("fullName")}
           />
           {errors.fullName && (
@@ -75,11 +79,12 @@ export const RegisterForm = () => {
           <label htmlFor="email" className="text-sm font-medium">
             Email
           </label>
-          <input
+          <Input
             id="email"
             type="email"
             autoComplete="email"
-            className="h-9 rounded-lg border border-border bg-background px-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="h-9"
+            aria-invalid={Boolean(errors.email)}
             {...register("email")}
           />
           {errors.email && (
@@ -90,11 +95,12 @@ export const RegisterForm = () => {
           <label htmlFor="password" className="text-sm font-medium">
             Password
           </label>
-          <input
+          <Input
             id="password"
             type="password"
             autoComplete="new-password"
-            className="h-9 rounded-lg border border-border bg-background px-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="h-9"
+            aria-invalid={Boolean(errors.password)}
             {...register("password")}
           />
           {errors.password && (

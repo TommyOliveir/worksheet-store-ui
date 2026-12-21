@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { LogOut, Receipt } from "lucide-react";
+import { LogOut, Receipt, Settings } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -40,6 +40,13 @@ export const UserMenu = ({ user, isLoggingOut, onLogout }: IUserMenuProps) => (
       >
         <Receipt />
         My purchases
+      </DropdownMenuItem>
+      <DropdownMenuItem
+        className="cursor-pointer"
+        render={<Link href="/account" />}
+      >
+        <Settings />
+        Account settings
       </DropdownMenuItem>
       <DropdownMenuItem
         className="cursor-pointer"

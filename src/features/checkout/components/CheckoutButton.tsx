@@ -13,11 +13,13 @@ const UNKNOWN_ERROR = "Failed to start checkout. Please try again.";
 
 export const CheckoutButton = () => {
   const { cart, getTotal } = useCartStore();
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user } = useAuth();
   const router = useRouter();
   const queryClient = useQueryClient();
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  // The API refuses checkout (403) until the email is confirmed.
+  const needsVerification = user !== null && !user.emailVerifiedAt;
 
   const handleCheckout = async () => {
     if (!isAuthenticated) {
@@ -52,11 +54,17 @@ export const CheckoutButton = () => {
     <div className="flex flex-col gap-2">
       <button
         onClick={handleCheckout}
-        disabled={cart.length === 0 || loading}
+        disabled={cart.length === 0 || loading || needsVerification}
         className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg disabled:opacity-50 transition"
       >
         {loading ? "Processing..." : `Pay $${getTotal().toFixed(2)}`}
       </button>
+      {needsVerification && (
+        <p className="text-sm text-muted-foreground">
+          Confirm your email address before checking out: open the link we
+          emailed you, or resend it from the banner at the top of the page.
+        </p>
+      )}
       {errorMessage && (
         <p className="text-sm text-destructive">{errorMessage}</p>
       )}

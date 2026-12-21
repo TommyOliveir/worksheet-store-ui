@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { LogOut, Menu } from "lucide-react";
+import Link from "next/link";
+import { LogOut, Menu, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -52,6 +53,16 @@ export const MobileNav = ({
               {user.email}
             </p>
           </div>
+          <Button
+            variant="outline"
+            className="w-full"
+            nativeButton={false}
+            onClick={close}
+            render={<Link href="/account" />}
+          >
+            <Settings />
+            Account settings
+          </Button>
           <Button
             variant="outline"
             className="w-full"

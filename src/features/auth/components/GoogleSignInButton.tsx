@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { GoogleLogin, GoogleOAuthProvider } from "@react-oauth/google";
-import { ApiError } from "@/shared/api/client";
 import { useGoogleSignIn } from "@/features/auth/hooks/useGoogleSignIn";
 import { GOOGLE_CLIENT_ID } from "@/features/auth/lib/googleConfig";
+import { authErrorMessage } from "@/features/auth/lib/authErrorMessage";
 import type { GoogleSignInMode } from "@/features/auth/types/auth.types";
 
 const GOOGLE_BUTTON_TEXT: Record<
@@ -16,7 +16,6 @@ const GOOGLE_BUTTON_TEXT: Record<
 };
 
 const GOOGLE_POPUP_ERROR = "Google sign-in was cancelled or failed.";
-const UNKNOWN_ERROR = "Something went wrong. Please try again.";
 
 interface IGoogleSignInButtonProps {
   mode: GoogleSignInMode;
@@ -46,11 +45,7 @@ export const GoogleSignInButton = ({
 
   const errorMessage = popupFailed
     ? GOOGLE_POPUP_ERROR
-    : signInError
-      ? signInError instanceof ApiError
-        ? signInError.message
-        : UNKNOWN_ERROR
-      : null;
+    : authErrorMessage(signInError);
 
   const handleCredential = (credential: string | undefined) => {
     if (!credential) {

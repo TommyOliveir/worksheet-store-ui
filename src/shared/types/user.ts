@@ -8,4 +8,6 @@ export interface IAuthUser {
   email: string;
   fullName: string;
   role: UserRole;
+  // ISO date, or null until the user confirms the email. Checkout needs it.
+  emailVerifiedAt: string | null;
 }

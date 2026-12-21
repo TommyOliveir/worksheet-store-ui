@@ -2,6 +2,7 @@ import type { INavLink, NavVisibility } from "@/shared/types/navigation";
 
 export const NAV_LINKS: INavLink[] = [
   { href: "/worksheets", label: "Catalog", visibility: "always" },
+  { href: "/schools", label: "For schools", visibility: "always" },
   { href: "/purchases", label: "My purchases", visibility: "signedIn" },
 ];
 

@@ -2,24 +2,41 @@ import Link from "next/link";
 import { WorksheetGrid } from "@/features/worksheets/components/WorksheetGrid";
 import { fetchWorksheets } from "@/features/worksheets/api/worksheets";
 import Image from "next/image";
+import { AccountDeletedNotice } from "@/features/account/components/AccountDeletedNotice";
+import { ACCOUNT_DELETED_PARAM } from "@/features/account/constants/accountDeletion";
 
 const FEATURED_LIMIT = 3;
 
-const HomePage = async () => {
-  const worksheets = await fetchWorksheets();
+const HomePage = async ({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) => {
+  const [worksheets, query] = await Promise.all([
+    fetchWorksheets(),
+    searchParams,
+  ]);
   const featured = worksheets.slice(0, FEATURED_LIMIT);
+  const isAccountDeleted = Boolean(query[ACCOUNT_DELETED_PARAM]);
 
   return (
     <div className="w-full">
-      {/* Full-Screen, Edge-to-Edge Hero Section (No padding/margins, no blur) */}
-      <section className="min-h-screen w-full flex items-center justify-start p-0 overflow-hidden">
-        {/* Background Image Container */}
-        <div className="absolute inset-0 -z-10">
+      {isAccountDeleted && <AccountDeletedNotice />}
+      {/* Full-Screen, Edge-to-Edge Hero Section (No padding/margins, no blur).
+          `relative` anchors the photo to this section (not the viewport), and
+          `isolate` keeps its -z-10 behind the hero content only. No
+          overflow-hidden here: it would clip the photo to the container. */}
+      <section className="relative isolate min-h-screen w-full flex items-center justify-start p-0">
+        {/* Background image: viewport-wide and centred on the section so it
+            bleeds past the layout container; the storefront layout clips the
+            scrollbar-width overflow of w-screen. Decorative, so alt="". */}
+        <div className="absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2">
           <Image
             src="/hero-bg.jpg"
-            alt="Hero background"
+            alt=""
             fill
             priority
+            sizes="100vw"
             className="object-cover object-center"
           />
         </div>
@@ -67,10 +84,10 @@ const HomePage = async () => {
             </Link>
 
             <Link
-              href="#featured"
+              href="/schools"
               className="px-6 py-3.5 bg-white text-slate-800 font-semibold rounded-xl border border-slate-300 hover:bg-slate-50 transition shadow-sm"
             >
-              Explore Bundles
+              For schools
             </Link>
           </div>
 
