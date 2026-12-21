@@ -8,5 +8,8 @@ export default defineConfig({
   },
   test: {
     include: ["src/**/*.test.{ts,tsx}"],
+    // Component tests render into a DOM; plain-function tests don't mind it.
+    environment: "jsdom",
+    setupFiles: ["./src/test/setup.ts"],
   },
 });

@@ -2,15 +2,26 @@ import Link from "next/link";
 import { WorksheetGrid } from "@/features/worksheets/components/WorksheetGrid";
 import { fetchWorksheets } from "@/features/worksheets/api/worksheets";
 import Image from "next/image";
+import { AccountDeletedNotice } from "@/features/account/components/AccountDeletedNotice";
+import { ACCOUNT_DELETED_PARAM } from "@/features/account/constants/accountDeletion";
 
 const FEATURED_LIMIT = 3;
 
-const HomePage = async () => {
-  const worksheets = await fetchWorksheets();
+const HomePage = async ({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) => {
+  const [worksheets, query] = await Promise.all([
+    fetchWorksheets(),
+    searchParams,
+  ]);
   const featured = worksheets.slice(0, FEATURED_LIMIT);
+  const isAccountDeleted = Boolean(query[ACCOUNT_DELETED_PARAM]);
 
   return (
     <div className="w-full">
+      {isAccountDeleted && <AccountDeletedNotice />}
       {/* Full-Screen, Edge-to-Edge Hero Section (No padding/margins, no blur).
           `relative` anchors the photo to this section (not the viewport), and
           `isolate` keeps its -z-10 behind the hero content only. No

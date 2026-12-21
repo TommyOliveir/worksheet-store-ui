@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/features/auth/context/AuthContext";
 import { StatusCard } from "@/shared/components/StatusCard";
 import { SessionsSection } from "@/features/account/components/SessionsSection";
+import { DeleteAccountSection } from "@/features/account/components/DeleteAccountSection";
 
 export const AccountContent = () => {
   const { user, isHydrated } = useAuth();
@@ -43,6 +44,7 @@ export const AccountContent = () => {
         </p>
       </div>
       <SessionsSection userId={user.id} />
+      <DeleteAccountSection user={user} />
     </div>
   );
 };
