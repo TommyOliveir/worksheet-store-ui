@@ -72,7 +72,7 @@
 
 ## 5. Decided Conventions
 
-- **One HTTP client:** all API calls go through the fetch-based `src/shared/api/client.ts` (`get`, `post`, `postForm`). Don't add axios or a second client: this one also works in Server Components and already handles token refresh, `requiresAuth` and `skipAuthRedirect`.
+- **One HTTP client:** all API calls go through the fetch-based `src/shared/api/client.ts` (`get`, `post`, `postForm`). Don't add axios or a second client: this one also works in Server Components and already handles token refresh, `requiresAuth` and `skipAuthRedirect`. API functions declare an explicit `Promise<T>` return type, as below (this project's choice over the global "let the generic set it" rule).
   ```ts
   // features/worksheets/api/worksheets.ts
   export function createWorksheet(formData: FormData): Promise<IWorksheet> {
@@ -89,5 +89,5 @@
 
   queryClient.invalidateQueries({ queryKey: orderKeys.mine() });
   ```
-- **Imports:** use the `@/` alias for anything outside the file's own folder (`@/features/auth/context/AuthContext`, never `../context/AuthContext`). Only a sibling file in the same folder is imported relatively, by file name (`./WorksheetCard`).
+- **Imports:** inside one feature, import the feature's own files with relative paths (`../hooks/useMySchool`, `./PlanCard`); use the `@/` alias only to leave the feature (`@/features/auth/context/AuthContext`, `@/shared/components/StatusCard`, `@/components/ui/button`). Code outside `features/` (routes, `shared/`) imports through `@/`. Decided 2026-12-21 with `features/schools`; the older features still use `@/` inside themselves until an approved cleanup.
 - **Component props:** every feature and shared component declares a named `I<Component>Props` interface above the component, never an inline object type (`({ worksheet }: IWorksheetCardProps)`, not `({ worksheet }: { worksheet: IWorksheet })`). Next.js route files (`page.tsx`, `layout.tsx`, `error.tsx`) may keep inline types for `children` and `params`.

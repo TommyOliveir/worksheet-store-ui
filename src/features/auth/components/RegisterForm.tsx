@@ -9,20 +9,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useRegister } from "@/features/auth/hooks/useRegister";
 import { authErrorMessage } from "@/features/auth/lib/authErrorMessage";
-import { PASSWORD_MIN_LENGTH } from "@/features/auth/constants/password";
-import { AuthDivider } from "@/features/auth/components/AuthDivider";
+import { registerSchema } from "@/features/auth/lib/registerSchema";
+import { AuthDivider } from "@/shared/components/AuthDivider";
 import { GoogleSignInButton } from "@/features/auth/components/GoogleSignInButton";
-
-const registerSchema = z.object({
-  fullName: z.string().min(1, "Name is required"),
-  email: z.string().email("Enter a valid email"),
-  password: z
-    .string()
-    .min(
-      PASSWORD_MIN_LENGTH,
-      `Password must be at least ${PASSWORD_MIN_LENGTH} characters`,
-    ),
-});
+import { SignupTypeSwitch } from "@/shared/components/SignupTypeSwitch";
 
 type RegisterFormValues = z.infer<typeof registerSchema>;
 
@@ -52,6 +42,7 @@ export const RegisterForm = () => {
   return (
     <div className="max-w-sm mx-auto my-16 bg-card text-card-foreground p-8 border border-border rounded-xl shadow-sm">
       <h1 className="text-2xl font-bold text-center">Create an account</h1>
+      <SignupTypeSwitch current="individual" className="mt-6" />
       <form
         onSubmit={handleSubmit(onSubmit)}
         className="mt-6 flex flex-col gap-4"

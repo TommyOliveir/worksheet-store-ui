@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCartStore } from "@/store/useCartStore";
 import { useAuth } from "@/features/auth/context/AuthContext";
 import { useLogout } from "@/features/auth/hooks/useLogout";
+import { useMySchool } from "@/features/schools/hooks/useMySchool";
 import { useIsClient } from "@/shared/hooks/useIsClient";
 import { AuthActions } from "@/shared/components/layout/AuthActions";
 import { AuthPlaceholder } from "@/shared/components/layout/AuthPlaceholder";
@@ -23,6 +24,7 @@ export const Navbar = () => {
   const { cart, toggleCart } = useCartStore();
   const { user, isAuthenticated, isHydrated } = useAuth();
   const { logout, isLoggingOut } = useLogout();
+  const { data: mySchool } = useMySchool(user?.id);
   const isClient = useIsClient();
 
   const authState: AuthNavState = !isHydrated
@@ -32,6 +34,7 @@ export const Navbar = () => {
       : "signedOut";
   const links = visibleNavLinks(authState === "signedIn");
   const handleLogout = () => logout();
+  const hasSchool = Boolean(mySchool);
 
   const DESKTOP_AUTH: Record<AuthNavState, () => ReactNode> = {
     checking: () => <AuthPlaceholder />,
@@ -39,6 +42,7 @@ export const Navbar = () => {
       user && (
         <UserMenu
           user={user}
+          hasSchool={hasSchool}
           isLoggingOut={isLoggingOut}
           onLogout={handleLogout}
         />
@@ -69,6 +73,7 @@ export const Navbar = () => {
             pathname={pathname}
             authState={authState}
             user={user}
+            hasSchool={hasSchool}
             isLoggingOut={isLoggingOut}
             onLogout={handleLogout}
           />

@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
-import { LogOut, Menu, Settings } from "lucide-react";
+import { LogOut, Menu, School, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -24,6 +24,8 @@ interface IMobileNavProps {
   pathname: string;
   authState: AuthNavState;
   user: IAuthUser | null;
+  // Whether the user belongs to a school, which adds "My school".
+  hasSchool: boolean;
   isLoggingOut: boolean;
   onLogout: () => void;
 }
@@ -34,6 +36,7 @@ export const MobileNav = ({
   pathname,
   authState,
   user,
+  hasSchool,
   isLoggingOut,
   onLogout,
 }: IMobileNavProps) => {
@@ -53,6 +56,18 @@ export const MobileNav = ({
               {user.email}
             </p>
           </div>
+          {hasSchool && (
+            <Button
+              variant="outline"
+              className="w-full"
+              nativeButton={false}
+              onClick={close}
+              render={<Link href="/schools/dashboard" />}
+            >
+              <School />
+              My school
+            </Button>
+          )}
           <Button
             variant="outline"
             className="w-full"

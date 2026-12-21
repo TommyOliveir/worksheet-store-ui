@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { LogOut, Receipt, Settings } from "lucide-react";
+import { LogOut, Receipt, School, Settings } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -14,11 +14,18 @@ import type { IAuthUser } from "@/shared/types/user";
 
 interface IUserMenuProps {
   user: IAuthUser;
+  // Whether the user belongs to a school, which adds "My school".
+  hasSchool: boolean;
   isLoggingOut: boolean;
   onLogout: () => void;
 }
 
-export const UserMenu = ({ user, isLoggingOut, onLogout }: IUserMenuProps) => (
+export const UserMenu = ({
+  user,
+  hasSchool,
+  isLoggingOut,
+  onLogout,
+}: IUserMenuProps) => (
   <DropdownMenu>
     <DropdownMenuTrigger
       aria-label="Account menu"
@@ -41,6 +48,15 @@ export const UserMenu = ({ user, isLoggingOut, onLogout }: IUserMenuProps) => (
         <Receipt />
         My purchases
       </DropdownMenuItem>
+      {hasSchool && (
+        <DropdownMenuItem
+          className="cursor-pointer"
+          render={<Link href="/schools/dashboard" />}
+        >
+          <School />
+          My school
+        </DropdownMenuItem>
+      )}
       <DropdownMenuItem
         className="cursor-pointer"
         render={<Link href="/account" />}

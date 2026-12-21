@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { useLogin } from "@/features/auth/hooks/useLogin";
 import { safeRedirectPath } from "@/features/auth/lib/safeRedirect";
 import { authErrorMessage } from "@/features/auth/lib/authErrorMessage";
-import { AuthDivider } from "@/features/auth/components/AuthDivider";
+import { AuthDivider } from "@/shared/components/AuthDivider";
 import { GoogleSignInButton } from "@/features/auth/components/GoogleSignInButton";
 
 const loginSchema = z.object({
