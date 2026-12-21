@@ -73,10 +73,10 @@ const HomePage = async () => {
             </Link>
 
             <Link
-              href="#featured"
+              href="/schools"
               className="px-6 py-3.5 bg-white text-slate-800 font-semibold rounded-xl border border-slate-300 hover:bg-slate-50 transition shadow-sm"
             >
-              Explore Bundles
+              For schools
             </Link>
           </div>
 
