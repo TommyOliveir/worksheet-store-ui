@@ -130,6 +130,14 @@ export function post<TResponse, TBody>(
   });
 }
 
+// `delete` is a reserved word, hence the short name.
+export function del<T>(url: string, options?: RequestOptions): Promise<T> {
+  return request<T>(url, {
+    method: "DELETE",
+    ...options,
+  });
+}
+
 // Multipart upload. The body is sent as-is so the browser sets the
 // Content-Type with its boundary itself.
 export function postForm<TResponse>(
